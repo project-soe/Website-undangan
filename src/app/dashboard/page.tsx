@@ -9,16 +9,18 @@ export default async function DashboardPage() {
   const admin = await requireAdmin();
   const supabase = await createSupabaseServerClient();
 
-  const [invitations, customers, templates] = await Promise.all([
+  const [invitations, customers, templates, eventTypes] = await Promise.all([
     supabase.from("invitations").select("id", { count: "exact", head: true }),
     supabase.from("customers").select("id", { count: "exact", head: true }),
     supabase.from("templates").select("id", { count: "exact", head: true }).eq("is_active", true),
+    supabase.from("event_types").select("id", { count: "exact", head: true }).eq("is_active", true),
   ]);
 
   const stats = [
     { label: "Total undangan", value: invitations.count ?? 0 },
     { label: "Pelanggan", value: customers.count ?? 0 },
     { label: "Template aktif", value: templates.count ?? 0 },
+    { label: "Jenis acara aktif", value: eventTypes.count ?? 0 },
   ];
 
   return (
@@ -30,21 +32,26 @@ export default async function DashboardPage() {
         </div>
       </header>
       <div className="mx-auto max-w-6xl px-6 py-10">
-        <p className="text-sm text-muted">Selamat datang, {admin.name}</p>
+        <p className="text-sm text-muted">Selamat datang, {admin.name} · {admin.role.replace("_", " ")}</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Dashboard</h1>
         <p className="mt-2 text-muted">Ringkasan aktivitas platform undangan digital.</p>
-        <section className="mt-8 grid gap-4 sm:grid-cols-3">
+        <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => <article key={stat.label} className="rounded-2xl border border-stone-200 bg-white p-6"><p className="text-sm text-muted">{stat.label}</p><p className="mt-3 text-3xl font-semibold">{stat.value}</p></article>)}
         </section>
-        <section className="mt-8 grid gap-4 sm:grid-cols-2">
+        <section className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Link href="/dashboard/customers" className="rounded-2xl border border-stone-200 bg-white p-6 transition hover:border-stone-400">
             <p className="font-semibold">Manajemen pelanggan</p>
             <p className="mt-2 text-sm leading-6 text-muted">Tambah dan lihat data kontak pelanggan yang memesan undangan.</p>
             <span className="mt-4 inline-block text-sm font-semibold text-accent">Buka pelanggan →</span>
           </Link>
+          <Link href="/dashboard/event-types" className="rounded-2xl border border-stone-200 bg-white p-6 transition hover:border-stone-400">
+            <p className="font-semibold">Jenis acara</p>
+            <p className="mt-2 text-sm leading-6 text-muted">Kelola katalog jenis acara dan status ketersediaannya.</p>
+            <span className="mt-4 inline-block text-sm font-semibold text-accent">Kelola jenis acara →</span>
+          </Link>
           <article className="rounded-2xl border border-dashed border-stone-300 bg-white/60 p-6">
             <p className="font-semibold">Manajemen undangan</p>
-            <p className="mt-2 text-sm leading-6 text-muted">Modul berikutnya: membuat undangan berdasarkan pelanggan dan jenis acara.</p>
+            <p className="mt-2 text-sm leading-6 text-muted">Modul berikutnya: membuat undangan berdasarkan pelanggan, jenis acara, dan template.</p>
             <span className="mt-4 inline-block text-sm text-muted">Segera hadir</span>
           </article>
         </section>

@@ -25,13 +25,16 @@
 - Customer contact, guest token, guest list, dan draft tidak boleh terbaca publik.
 - Service role/secret key tidak boleh berada di browser.
 - Template/section hanya memakai komponen terdaftar; tidak ada arbitrary HTML/JS.
+- Jenis acara yang telah dipakai tidak dihapus; pengelola menonaktifkannya agar relasi historis tetap aman.
 
 ## Status implementasi
-- Fondasi database telah diterapkan ke Supabase project `aovqmwxirueexwvwhzaa` melalui lima migration:
+- Fondasi database diterapkan ke Supabase project `aovqmwxirueexwvwhzaa` melalui lima migration:
   - `20261221082451_core_foundation`
   - `20261221082509_invitation_content`
   - `20261221082523_guest_operations`
   - `20261221082538_admin_rls_baseline`
   - `20261221082606_security_hardening`
-- Fondasi Next.js, login admin, middleware refresh sesi, dan dashboard awal tersedia pada branch `feat/admin-app-foundation`.
+- PR #3 menyediakan fondasi Next.js, login admin, middleware refresh sesi, dan dashboard.
+- PR #4 menyediakan manajemen pelanggan internal.
+- PR #5 menambahkan katalog jenis acara dan panduan bootstrap super admin pertama.
 - Bootstrap admin pertama dilakukan manual oleh project owner; tidak ada kredensial default atau public signup.
