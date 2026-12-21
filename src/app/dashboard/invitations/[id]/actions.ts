@@ -164,7 +164,7 @@ export async function updateInvitationSection(formData: FormData) {
   const { data: section, error: sectionError } = await supabase.from("invitation_sections")
     .select("section_type").eq("id", sectionId).eq("invitation_id", id).maybeSingle();
   const definition = section ? getSectionDefinition(section.section_type) : null;
-  if (sectionError || !definition) redirect(detailPath(id, "error=section-invalid"));
+  if (sectionError || !section || !definition) redirect(detailPath(id, "error=section-invalid"));
   const content: Record<string, string> = {};
   for (const field of definition.fields) {
     content[field.key] = clean(formData.get(`content_${field.key}`), field.kind === "textarea" ? 4000 : 1000);
@@ -183,7 +183,7 @@ export async function updateInvitationSection(formData: FormData) {
 }
 
 export async function toggleInvitationSection(formData: FormData) {
-  await requireAdmin();
+  const admin = await requireAdmin();
   const id = clean(formData.get("invitation_id"), 36);
   const sectionId = clean(formData.get("section_id"), 36);
   const enabled = clean(formData.get("is_enabled"), 5) === "true";
@@ -192,11 +192,15 @@ export async function toggleInvitationSection(formData: FormData) {
   const { error } = await supabase.from("invitation_sections").update({ is_enabled: enabled })
     .eq("id", sectionId).eq("invitation_id", id);
   if (error) redirect(detailPath(id, "error=section-save"));
+  await supabase.from("audit_logs").insert({
+    admin_user_id: admin.id, action: "invitation.section_toggled", entity_type: "invitation",
+    entity_id: id, metadata: { section_id: sectionId, is_enabled: enabled },
+  });
   redirect(detailPath(id, "section-toggled=1"));
 }
 
 export async function moveInvitationSection(formData: FormData) {
-  await requireAdmin();
+  const admin = await requireAdmin();
   const id = clean(formData.get("invitation_id"), 36);
   const sectionId = clean(formData.get("section_id"), 36);
   const direction = clean(formData.get("direction"), 4);
@@ -217,5 +221,9 @@ export async function moveInvitationSection(formData: FormData) {
   const second = await supabase.from("invitation_sections").update({ sort_order: current.sort_order })
     .eq("id", other.id).eq("invitation_id", id);
   if (first.error || second.error) redirect(detailPath(id, "error=section-save"));
+  await supabase.from("audit_logs").insert({
+    admin_user_id: admin.id, action: "invitation.sections_reordered", entity_type: "invitation",
+    entity_id: id, metadata: { section_id: sectionId, direction },
+  });
   redirect(detailPath(id, "sections-moved=1"));
 }
