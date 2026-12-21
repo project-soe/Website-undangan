@@ -10,17 +10,18 @@ export type AdminProfile = {
 
 export async function getActiveAdmin() {
   const supabase = await createSupabaseServerClient();
-  const { data: { user }, error: userError } = await supabase.auth.getUser();
+  const { data, error } = await supabase.auth.getClaims();
+  const userId = data?.claims?.sub;
 
-  if (userError || !user) return null;
+  if (error || typeof userId !== "string" || !userId) return null;
 
-  const { data: admin, error } = await supabase
+  const { data: admin, error: adminError } = await supabase
     .from("admin_users")
     .select("id, name, role, is_active")
-    .eq("auth_user_id", user.id)
+    .eq("auth_user_id", userId)
     .maybeSingle();
 
-  if (error || !admin || !admin.is_active) return null;
+  if (adminError || !admin || !admin.is_active) return null;
   return admin as AdminProfile;
 }
 
