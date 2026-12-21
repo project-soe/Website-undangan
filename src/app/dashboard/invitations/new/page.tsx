@@ -42,13 +42,14 @@ export default async function NewInvitationPage({
   const templateOptions = versions.flatMap((version) => {
     const template = templates.find((item) => item.id === version.template_id);
     if (!template) return [];
-    return events
-      .filter((event) => template.category === "universal" || mappings.some((mapping) => mapping.template_id === template.id && mapping.event_type_id === event.id))
-      .map((event) => ({
-        value: version.id,
-        eventId: event.id,
-        label: `${template.name} · v${version.version}`,
-      }));
+    const hasActiveEventMapping = mappings.some((mapping) =>
+      mapping.template_id === template.id && events.some((event) => event.id === mapping.event_type_id)
+    );
+    if (template.category !== "universal" && !hasActiveEventMapping) return [];
+    return [{
+      value: version.id,
+      label: `${template.name} · v${version.version} · ${template.category === "universal" ? "Universal" : "Khusus acara"}`,
+    }];
   });
 
   return (
@@ -96,7 +97,7 @@ export default async function NewInvitationPage({
           <label className="block text-sm font-medium">Template (opsional)
             <select name="template_version_id" defaultValue="" disabled={loadFailed} className="mt-2 w-full rounded-xl border border-stone-300 bg-white px-3 py-3 outline-none focus:border-accent">
               <option value="">Belum memilih template</option>
-              {templateOptions.map((option) => <option key={option.value + option.eventId} value={option.value}>{option.label} — {events.find((event) => event.id === option.eventId)?.name}</option>)}
+              {templateOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
             </select>
             <span className="mt-1 block text-xs font-normal text-muted">Hanya versi template yang sudah dipublikasikan dan sesuai jenis acara yang ditampilkan.</span>
           </label>
