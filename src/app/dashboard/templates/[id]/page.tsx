@@ -5,7 +5,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { SECTION_DEFINITIONS, getSectionDefinition } from "@/lib/invitations/sections";
 import {
   updateTemplate, createTemplateVersion, saveTemplateDesign, addTemplateSection,
-  updateTemplateSection, deleteTemplateSection, publishTemplateVersion,
+  updateTemplateSection, deleteTemplateSection, publishTemplateVersion, saveTemplateEventTypes,
 } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +22,8 @@ const messages: Record<string,string> = {
   "section-invalid": "Section tidak ditemukan.", "section-url": "URL gambar harus menggunakan HTTP atau HTTPS.",
   "section-delete": "Section gagal dihapus.", "empty-version": "Tambahkan minimal satu section sebelum menerbitkan.",
   publish: "Versi template gagal diterbitkan.", "not-found": "Template tidak ditemukan.",
+  "universal-mapping": "Template universal tidak perlu dipetakan ke jenis acara.",
+  "mapping-invalid": "Salah satu jenis acara tidak valid.", "mapping-save": "Kesesuaian jenis acara gagal disimpan.",
 };
 
 function readContent(content: unknown, key: string, fallback = "") {
@@ -59,7 +61,7 @@ export default async function TemplateDetailPage({
   ]);
   const config = selectedVersion?.design_config ?? {};
   const eventIds = new Set((mappings ?? []).map((item) => item.event_type_id));
-  const success = ["saved","version-created","design-saved","section-added","section-saved","section-deleted","published"].some((key) => query[key] === "1");
+  const success = ["saved","version-created","design-saved","section-added","section-saved","section-deleted","published","mapping-saved"].some((key) => query[key] === "1");
   return <main className="min-h-screen">
     <header className="border-b border-stone-200 bg-white"><div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
       <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Website Undangan</p><p className="mt-1 font-semibold">Detail template</p></div>
