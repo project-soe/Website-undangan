@@ -99,12 +99,16 @@ export default async function InvitationDetailPage({
             <h2 className="text-lg font-semibold">Tokoh / orang dalam undangan</h2>
             <p className="mt-1 text-sm text-muted">Mempelai, orang tua, anak, wisudawan, atau tokoh acara lainnya.</p>
             <div className="mt-5 space-y-3">
-              {!people?.length ? <p className="rounded-xl bg-stone-50 p-4 text-sm text-muted">Belum ada data orang.</p> : people.map((person) => (
-                <article key={person.id} className="rounded-xl border border-stone-100 p-4">
-                  <p className="font-medium">{person.name}</p>
-                  <p className="mt-1 text-xs text-muted">{person.person_type}{person.profile?.label ? " · " + person.profile.label : ""}</p>
-                </article>
-              ))}
+              {!people?.length ? <p className="rounded-xl bg-stone-50 p-4 text-sm text-muted">Belum ada data orang.</p> : people.map((person) => {
+                const profile = person.profile;
+                const label = typeof profile === "object" && profile !== null && "label" in profile && typeof profile.label === "string" ? profile.label : null;
+                return (
+                  <article key={person.id} className="rounded-xl border border-stone-100 p-4">
+                    <p className="font-medium">{person.name}</p>
+                    <p className="mt-1 text-xs text-muted">{person.person_type}{label ? " · " + label : ""}</p>
+                  </article>
+                );
+              })}
             </div>
             {isDraft && <form action={addInvitationPerson} className="mt-6 space-y-3 border-t border-stone-100 pt-5">
               <input type="hidden" name="invitation_id" value={id} />
