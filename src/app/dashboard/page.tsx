@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { signOut } from "./actions";
@@ -35,9 +36,17 @@ export default async function DashboardPage() {
         <section className="mt-8 grid gap-4 sm:grid-cols-3">
           {stats.map((stat) => <article key={stat.label} className="rounded-2xl border border-stone-200 bg-white p-6"><p className="text-sm text-muted">{stat.label}</p><p className="mt-3 text-3xl font-semibold">{stat.value}</p></article>)}
         </section>
-        <section className="mt-8 rounded-2xl border border-stone-200 bg-white p-6">
-          <h2 className="font-semibold">Tahap berikutnya</h2>
-          <p className="mt-2 text-sm leading-6 text-muted">Fondasi autentikasi dan dashboard sudah disiapkan. Modul pelanggan, katalog template, editor form, preview, dan publikasi akan dibangun bertahap di atas database yang sudah tersedia.</p>
+        <section className="mt-8 grid gap-4 sm:grid-cols-2">
+          <Link href="/dashboard/customers" className="rounded-2xl border border-stone-200 bg-white p-6 transition hover:border-stone-400">
+            <p className="font-semibold">Manajemen pelanggan</p>
+            <p className="mt-2 text-sm leading-6 text-muted">Tambah dan lihat data kontak pelanggan yang memesan undangan.</p>
+            <span className="mt-4 inline-block text-sm font-semibold text-accent">Buka pelanggan →</span>
+          </Link>
+          <article className="rounded-2xl border border-dashed border-stone-300 bg-white/60 p-6">
+            <p className="font-semibold">Manajemen undangan</p>
+            <p className="mt-2 text-sm leading-6 text-muted">Modul berikutnya: membuat undangan berdasarkan pelanggan dan jenis acara.</p>
+            <span className="mt-4 inline-block text-sm text-muted">Segera hadir</span>
+          </article>
         </section>
       </div>
     </main>
