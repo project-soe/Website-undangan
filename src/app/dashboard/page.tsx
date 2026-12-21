@@ -49,6 +49,11 @@ export default async function DashboardPage() {
             <p className="mt-2 text-sm leading-6 text-muted">Kelola katalog jenis acara dan status ketersediaannya.</p>
             <span className="mt-4 inline-block text-sm font-semibold text-accent">Kelola jenis acara →</span>
           </Link>
+          <Link href="/dashboard/templates" className="rounded-2xl border border-stone-200 bg-white p-6 transition hover:border-stone-400">
+            <p className="font-semibold">Manajemen template</p>
+            <p className="mt-2 text-sm leading-6 text-muted">Kelola katalog, versi template, sistem desain, dan susunan section.</p>
+            <span className="mt-4 inline-block text-sm font-semibold text-accent">Kelola template →</span>
+          </Link>
           <Link href="/dashboard/invitations" className="rounded-2xl border border-stone-200 bg-white p-6 transition hover:border-stone-400">
             <p className="font-semibold">Manajemen undangan</p>
             <p className="mt-2 text-sm leading-6 text-muted">Buat draft undangan dan hubungkan dengan pelanggan, jenis acara, serta template.</p>
