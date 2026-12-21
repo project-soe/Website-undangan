@@ -94,7 +94,5 @@ export async function createInvitation(formData: FormData) {
     metadata: { title, slug, status: "draft" },
   });
 
-  redirect(auditError
-    ? `/dashboard/invitations?warning=audit`
-    : `/dashboard/invitations/${invitation.id}?created=1`);
+  redirect(auditError ? "/dashboard/invitations?warning=audit" : "/dashboard/invitations?created=1");
 }
