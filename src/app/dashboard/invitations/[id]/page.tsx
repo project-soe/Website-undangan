@@ -155,7 +155,7 @@ export default async function InvitationDetailPage({
                               {field.kind === "textarea" ? (
                                 <textarea name={`content_${field.key}`} rows={3} maxLength={4000} defaultValue={contentValue(section.content, field.key, definition.defaults[field.key] ?? "")} placeholder={field.placeholder} className="mt-2 w-full rounded-xl border border-stone-300 px-3 py-3" />
                               ) : (
-                                <input name={`content_${field.key}`} type="text" maxLength={1000} defaultValue={contentValue(section.content, field.key, definition.defaults[field.key] ?? "")} placeholder={field.placeholder} className="mt-2 w-full rounded-xl border border-stone-300 px-3 py-3" />
+                                <input name={`content_${field.key}`} type={field.kind === "url" ? "url" : "text"} maxLength={1000} defaultValue={contentValue(section.content, field.key, definition.defaults[field.key] ?? "")} placeholder={field.placeholder} className="mt-2 w-full rounded-xl border border-stone-300 px-3 py-3" />
                               )}
                             </label>
                           ))}
