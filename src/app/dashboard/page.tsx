@@ -49,11 +49,11 @@ export default async function DashboardPage() {
             <p className="mt-2 text-sm leading-6 text-muted">Kelola katalog jenis acara dan status ketersediaannya.</p>
             <span className="mt-4 inline-block text-sm font-semibold text-accent">Kelola jenis acara →</span>
           </Link>
-          <article className="rounded-2xl border border-dashed border-stone-300 bg-white/60 p-6">
+          <Link href="/dashboard/invitations" className="rounded-2xl border border-stone-200 bg-white p-6 transition hover:border-stone-400">
             <p className="font-semibold">Manajemen undangan</p>
-            <p className="mt-2 text-sm leading-6 text-muted">Modul berikutnya: membuat undangan berdasarkan pelanggan, jenis acara, dan template.</p>
-            <span className="mt-4 inline-block text-sm text-muted">Segera hadir</span>
-          </article>
+            <p className="mt-2 text-sm leading-6 text-muted">Buat draft undangan dan hubungkan dengan pelanggan, jenis acara, serta template.</p>
+            <span className="mt-4 inline-block text-sm font-semibold text-accent">Buka undangan →</span>
+          </Link>
         </section>
       </div>
     </main>
