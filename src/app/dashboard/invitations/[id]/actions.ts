@@ -17,7 +17,7 @@ function slugify(value: string) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 90);
 }
 
-function detailPath(id: string, result: string) {
+function isHttpUrl(value: string) {\n  try { const url = new URL(value); return url.protocol === "http:" || url.protocol === "https:"; }\n  catch { return false; }\n}\n\nfunction detailPath(id: string, result: string) {
   return `/dashboard/invitations/${id}?${result}`;
 }
 
