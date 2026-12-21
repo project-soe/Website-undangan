@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function InvitationsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ warning?: string }>;
+  searchParams: Promise<{ warning?: string; created?: string }>;
 }) {
   await requireAdmin();
   const params = await searchParams;
@@ -36,6 +36,7 @@ export default async function InvitationsPage({
           <Link href="/dashboard/invitations/new" className="rounded-xl bg-ink px-5 py-3 text-center text-sm font-semibold text-white hover:bg-stone-700">+ Buat undangan</Link>
         </div>
 
+        {params.created && <p role="status" className="mt-6 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">Draft undangan berhasil dibuat.</p>}
         {params.warning === "audit" && <p role="alert" className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">Undangan berhasil dibuat, tetapi audit log gagal dicatat.</p>}
         {error && <p role="alert" className="mt-6 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">Daftar undangan gagal dimuat.</p>}
 
