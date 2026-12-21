@@ -61,7 +61,8 @@ export default async function InvitationsPage({
                     <div className="min-w-0">
                       <p className="font-medium">{invitation.title}</p>
                       <p className="mt-1 text-sm text-muted">{customer?.name ?? "Pelanggan"} · {eventType?.name ?? "Jenis acara"}</p>
-                      <p className="mt-1 text-xs text-muted">/{invitation.slug}</p>\n                      <Link href={`/dashboard/invitations/${invitation.id}`} className="mt-2 inline-block text-sm font-semibold text-accent">Buka editor →</Link>
+                      <p className="mt-1 text-xs text-muted">/{invitation.slug}</p>
+                      <Link href={`/dashboard/invitations/${invitation.id}`} className="mt-2 inline-block text-sm font-semibold text-accent">Buka editor →</Link>
                     </div>
                     <span className={invitation.status === "published" ? "w-fit rounded-full bg-emerald-50 px-3 py-1 text-xs text-emerald-700" : "w-fit rounded-full bg-stone-100 px-3 py-1 text-xs text-stone-700"}>
                       {invitation.status === "published" ? "Published" : invitation.status === "archived" ? "Archived" : "Draft"}
