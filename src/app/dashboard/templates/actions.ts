@@ -229,3 +229,38 @@ export async function publishTemplateVersion(formData: FormData) {
   });
   redirect(path(templateId, "published=1"));
 }
+
+export async function saveTemplateEventTypes(formData: FormData) {
+  const admin = await requireAdmin();
+  const templateId = value(formData, "template_id", 36);
+  if (!uuid(templateId)) redirect(path(undefined, "error=invalid"));
+  const selected = [...new Set(formData.getAll("event_type_ids").map((item) => String(item)).filter(uuid))];
+  const supabase = await createSupabaseServerClient();
+  const { data: template } = await supabase.from("templates").select("id, category").eq("id", templateId).maybeSingle();
+  if (!template) redirect(path(undefined, "error=not-found"));
+  if (template.category === "universal" && selected.length) redirect(path(templateId, "error=universal-mapping"));
+  if (selected.length) {
+    const { data: validEvents, error: eventError } = await supabase.from("event_types")
+      .select("id").in("id", selected);
+    if (eventError || (validEvents?.length ?? 0) !== selected.length) redirect(path(templateId, "error=mapping-invalid"));
+  }
+  const { data: existing, error: loadError } = await supabase.from("template_event_types")
+    .select("event_type_id").eq("template_id", templateId);
+  if (loadError) redirect(path(templateId, "error=mapping-save"));
+  const existingIds = (existing ?? []).map((item) => item.event_type_id);
+  for (const eventId of selected) {
+    const { error } = await supabase.from("template_event_types")
+      .upsert({ template_id: templateId, event_type_id: eventId }, { onConflict: "template_id,event_type_id", ignoreDuplicates: true });
+    if (error) redirect(path(templateId, "error=mapping-save"));
+  }
+  for (const eventId of existingIds.filter((id) => !selected.includes(id))) {
+    const { error } = await supabase.from("template_event_types").delete()
+      .eq("template_id", templateId).eq("event_type_id", eventId);
+    if (error) redirect(path(templateId, "error=mapping-save"));
+  }
+  await supabase.from("audit_logs").insert({
+    admin_user_id: admin.id, action: "template.event_types_updated", entity_type: "template",
+    entity_id: templateId, metadata: { event_type_ids: selected },
+  });
+  redirect(path(templateId, "mapping-saved=1"));
+}
